@@ -29,14 +29,17 @@ BOTS = {
         "dm": "It may post public announcements (for example \"Fixed\") in the server.",
     },
     "dropbot": {
-        "name": "Flowstated Drops", "kind": "limited-edition release tracker",
-        "what": "tracks limited-edition and anniversary product releases by country, posts reviewed alerts, and pings you for items on your wishlist. It never buys anything and never handles payment; links go to the retailer's own website.",
+        "name": "Flowstated Drops", "kind": "limited-edition release tracker", "updated": "2026-11-08",
+        "what": "tracks limited-edition and anniversary product releases by country, posts reviewed alerts, and pings you for items on your wishlist. It also lets members add second-hand (used) store websites and search them with /used. It never buys anything and never handles payment; links go to the retailer's own website.",
         "data": [
             ("Wishlist", "Your Discord user ID, the keywords you add, and optional price targets and currency.", "Until you remove them or ask for deletion."),
             ("Follows", "Your Discord user ID and the drops you follow.", "Until you unfollow or ask for deletion."),
             ("Language and countries", "Your Discord user ID, the language(s) you joined and the countries you picked.", "Until you ask for deletion."),
             ("Suggestions", "Your Discord user ID and the product or shop page you suggested.", "Until you ask for deletion."),
             ("Alert history", "Your Discord user ID and an internal price number so you are not alerted twice for the same price.", "Until you ask for deletion."),
+            ("Direct-message opt-in", "Your Discord user ID, the language you pressed it in and the time of your last digest, if you chose private messages. Private messages cover only your own list, the items you follow and the stores you linked or picked, never what other members added. At most one digest a day; each new digest replaces the previous one, so the bot also keeps the IDs of its last digest messages to delete them.", "Until you turn it off or ask for deletion."),
+            ("Used-store alerts", "Your Discord user ID, the used stores you picked for private messages and the language you picked them in. The bot sends at most one private message a day, only with new listings that match your wishlist keywords.", "Until you turn a store off or ask for deletion."),
+            ("Stores and shop pages you link", "The store or shop page, its name and region, tied to your Discord user ID so that only you (and members who pick that store themselves) are messaged about it. When you use /deletemydata the link to you is removed; the owner decides whether the page stays. The bot reads those public pages politely: it follows robots.txt, identifies itself as FlowstatedDropBot and backs off when a site says no.", "Until the owner removes the store or you ask for deletion."),
         ],
         "extra": "The bot does not read your messages (it does not use the message-content privilege). Prices come from public headlines and shop pages and may be wrong or out of date: always check the retailer.",
         "dm": "",
@@ -62,7 +65,7 @@ def page(title, body, root="../"):
 
 def privacy(b):
     rows = "".join(f"<tr><td>{html.escape(a)}</td><td>{html.escape(c)}</td><td>{html.escape(d)}</td></tr>" for a, c, d in b["data"])
-    en = f"""<h1>{b['name']}: Privacy Policy</h1><p class="mut">Last updated {UPDATED}</p>
+    en = f"""<h1>{b['name']}: Privacy Policy</h1><p class="mut">Last updated {b.get('updated', UPDATED)}</p>
 <p>{b['name']} is a {b['kind']} for Discord, run by Flowstated ("we"). It {b['what']}</p>
 <h2>What we store</h2><table><tr><th>Item</th><th>What</th><th>How long</th></tr>{rows}</table>
 <p>{html.escape(b['extra'])} {html.escape(b['dm'])}</p>
@@ -72,7 +75,7 @@ def privacy(b):
 <h2>Changes</h2><p>If this policy changes, the date above changes.</p>"""
     if b["name"] != "Flowstated Bugs":
         return en
-    fr = f"""<div class="fr" lang="fr"><h1>Flowstated Bugs : politique de confidentialité</h1><p class="mut">Dernière mise à jour : {UPDATED}</p>
+    fr = f"""<div class="fr" lang="fr"><h1>Flowstated Bugs : politique de confidentialité</h1><p class="mut">Dernière mise à jour : {b.get('updated', UPDATED)}</p>
 <p>Flowstated Bugs est un bot Discord de tickets de bogues et d'inscription des clients, géré par Flowstated (« nous »). Il transforme les rapports de bogue et journaux de plantage des applications Flowstated en tickets, gère le formulaire d'inscription, attribue les rôles de langue et de client et, seulement s'il est activé, envoie des rappels de version d'App Updater.</p>
 <h2>Ce que nous conservons</h2><ul>
 <li>Formulaire d'inscription : votre identifiant et pseudo Discord, langue, nom de l'ordinateur, version de Windows et disques, type de réseau, applications voulues, notes libres, statut et dates. Conservé jusqu'à votre demande de suppression ou votre retrait.</li>
@@ -86,7 +89,7 @@ def privacy(b):
 
 
 def terms(b):
-    en = f"""<h1>{b['name']}: Terms of Service</h1><p class="mut">Last updated {UPDATED}</p>
+    en = f"""<h1>{b['name']}: Terms of Service</h1><p class="mut">Last updated {b.get('updated', UPDATED)}</p>
 <p>By using {b['name']} (the bot), you agree to these terms. If you do not agree, stop using the bot and leave its server.</p>
 <h2>The service</h2><p>The bot {b['what']} It is provided free of charge, as is, with no promise that it will always be online or accurate.</p>
 <h2>Your use</h2><ul><li>Follow the <a href="https://discord.com/terms">Discord Terms of Service</a> and <a href="https://discord.com/guidelines">Community Guidelines</a>.</li>
@@ -98,7 +101,7 @@ def terms(b):
 <h2>Contact</h2><p><a href="mailto:{CONTACT}">{CONTACT}</a></p>"""
     if b["name"] != "Flowstated Bugs":
         return en
-    fr = f"""<div class="fr" lang="fr"><h1>Flowstated Bugs : conditions d'utilisation</h1><p class="mut">Dernière mise à jour : {UPDATED}</p>
+    fr = f"""<div class="fr" lang="fr"><h1>Flowstated Bugs : conditions d'utilisation</h1><p class="mut">Dernière mise à jour : {b.get('updated', UPDATED)}</p>
 <p>En utilisant Flowstated Bugs (le bot), vous acceptez ces conditions. Sinon, cessez de l'utiliser et quittez son serveur.</p>
 <ul><li>Le service est gratuit, fourni tel quel, sans promesse de disponibilité ni d'exactitude.</li>
 <li>Respectez les <a href="https://discord.com/terms">Conditions d'utilisation de Discord</a> et les <a href="https://discord.com/guidelines">Règles de la communauté</a>.</li>
