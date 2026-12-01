@@ -45,13 +45,13 @@ BOTS = {
         "dm": "",
     },
     "updatesbot": {
-        "name": "Flowstated Updates", "kind": "game patch-notes and news bot",
-        "what": "posts Warframe and Fortnite update notes, news and stream reminders in its server, and offers Fortnite / Warframe role buttons.",
+        "name": "Flowstated Radar", "kind": "game updates, leaks and resets bot", "updated": "2026-11-30",
+        "what": "posts patch notes, downtime alerts, news, leaks (always labelled unconfirmed) and weekly resets for Fortnite, Warframe and any other game the server owner adds, in English and French, and offers one ping-role button per game.",
         "data": [
-            ("Roles", "Discord stores which Fortnite / Warframe roles you pressed. The bot keeps no copy of your user ID.", "Managed by Discord; press the button again to leave."),
+            ("Roles", "Discord stores which game ping roles you pressed. The bot keeps no copy of your user ID.", "Managed by Discord; press the button again to leave."),
             ("Feed state", "Keys of articles already posted, so nothing is posted twice. No personal data.", "Pruned after 120 days."),
         ],
-        "extra": "The bot does not read your messages and does not store any per-user data.",
+        "extra": "The bot does not read what members write and does not store any per-user data. It only reads the messages that arrive in its own private inbox channels, which the server owner fills by following announcement channels, so it can repost useful updates.",
         "dm": "",
     },
 }
@@ -70,7 +70,7 @@ def privacy(b):
 <h2>What we store</h2><table><tr><th>Item</th><th>What</th><th>How long</th></tr>{rows}</table>
 <p>{html.escape(b['extra'])} {html.escape(b['dm'])}</p>
 <h2>Where it lives</h2><p>On a private server we run ourselves. Nothing is sold, shared with advertisers or used for profiling. Discord itself processes your messages and account under its own <a href="https://discord.com/privacy">Privacy Policy</a>.</p>
-<h2>Your rights</h2><p>{'Use <code>/deletemydata</code> in the server to erase everything the bot stores about you, or email' if b['name']!='Flowstated Updates' else 'There is nothing to erase, but you can email'} <a href="mailto:{CONTACT}">{CONTACT}</a> to ask what we hold, to correct it, or to have it deleted. We answer within 30 days.</p>
+<h2>Your rights</h2><p>{'Use <code>/deletemydata</code> in the server to erase everything the bot stores about you, or email' if b['name']!='Flowstated Radar' else 'There is nothing to erase, but you can email'} <a href="mailto:{CONTACT}">{CONTACT}</a> to ask what we hold, to correct it, or to have it deleted. We answer within 30 days.</p>
 <h2>Children</h2><p>The bot is for people old enough to use Discord under Discord's own rules.</p>
 <h2>Changes</h2><p>If this policy changes, the date above changes.</p>"""
     if b["name"] != "Flowstated Bugs":
