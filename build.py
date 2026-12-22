@@ -45,13 +45,20 @@ BOTS = {
         "dm": "",
     },
     "updatesbot": {
-        "name": "Flowstated Radar", "kind": "game updates, leaks and resets bot", "updated": "2026-11-30",
-        "what": "posts patch notes, downtime alerts, news, leaks (always labelled unconfirmed) and weekly resets for Fortnite, Warframe and any other game the server owner adds, in English and French, and offers one ping-role button per game.",
+        "name": "Flowstated Radar", "kind": "game updates, leaks and resets bot", "updated": "2026-12-23",
+        "what": "posts patch notes, downtime alerts, news, leaks (always labelled unconfirmed) and weekly resets for Fortnite, Warframe and any other game the server owner adds, in English and French, and offers one ping-role button per game. Members can also save Warframe price watches, alerts and mastered items, and send in suggestions and builds.",
         "data": [
-            ("Roles", "Discord stores which game ping roles you pressed. The bot keeps no copy of your user ID.", "Managed by Discord; press the button again to leave."),
+            ("Roles", "Discord stores which game ping roles you pressed. The bot keeps no copy of that list.", "Managed by Discord; press the button again to leave."),
+            ("Mastered Warframe items", "Your Discord user ID and the items you marked as mastered with /mastery.", "Until you remove them with /mastery remove or /mastery reset."),
+            ("Price watches", "Your Discord user ID, the item, your price, your language and the start date.", "60 days, or until you stop them with /unwatch."),
+            ("Fissure and Darvo alerts", "Your Discord user ID, what you want to be told about, your language and the start date.", "60 days, or until you stop them with /fissurealert-stop or /darvoalert-stop."),
+            ("Weekly and Baro alerts", "Your Discord user ID, your language and the start date.", "Until you switch them off with /weeklyalert or /baroalert."),
+            ("Suggestions", "Your Discord user ID and name, your language, and the title and text you sent. Your suggestion is posted in the server.", "Until you ask for deletion."),
+            ("Warframe builds", "Your Discord user ID and name, your language, the build details, notes and screenshots you sent. Approved builds are posted in the server.", "Until the build is rejected, replaced or deleted, or you ask for deletion."),
+            ("Leak reports", "Public posts by accounts that report game leaks: account name, text and link, kept to compare sources.", "About 3 days."),
             ("Feed state", "Keys of articles already posted, so nothing is posted twice. No personal data.", "Pruned after 120 days."),
         ],
-        "extra": "The bot does not read what members write and does not store any per-user data. It only reads the messages that arrive in its own private inbox channels, which the server owner fills by following announcement channels, so it can repost useful updates.",
+        "extra": "The bot does not store what members write in normal channels. It uses Discord's message-content permission to repost updates from its own private inbox channels, which the server owner fills by following announcement channels. In the Warframe builds channels, and in direct messages while you have a build form open, it takes the screenshots you send; messages in the builds channels are then removed. If your direct messages are closed when an alert is due, your alerts of that kind are removed.",
         "dm": "",
     },
 }
@@ -70,7 +77,7 @@ def privacy(b):
 <h2>What we store</h2><table><tr><th>Item</th><th>What</th><th>How long</th></tr>{rows}</table>
 <p>{html.escape(b['extra'])} {html.escape(b['dm'])}</p>
 <h2>Where it lives</h2><p>On a private server we run ourselves. Nothing is sold, shared with advertisers or used for profiling. Discord itself processes your messages and account under its own <a href="https://discord.com/privacy">Privacy Policy</a>.</p>
-<h2>Your rights</h2><p>{'Use <code>/deletemydata</code> in the server to erase everything the bot stores about you, or email' if b['name']!='Flowstated Radar' else 'There is nothing to erase, but you can email'} <a href="mailto:{CONTACT}">{CONTACT}</a> to ask what we hold, to correct it, or to have it deleted. We answer within 30 days.</p>
+<h2>Your rights</h2><p>{'Use <code>/deletemydata</code> in the server to erase everything the bot stores about you, or email' if b['name']!='Flowstated Radar' else 'You can stop your own watches and alerts with the commands above. For everything else, email'} <a href="mailto:{CONTACT}">{CONTACT}</a> to ask what we hold, to correct it, or to have it deleted. We answer within 30 days.</p>
 <h2>Children</h2><p>The bot is for people old enough to use Discord under Discord's own rules.</p>
 <h2>Changes</h2><p>If this policy changes, the date above changes.</p>"""
     if b["name"] != "Flowstated Bugs":
